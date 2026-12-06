@@ -58,6 +58,7 @@ BuildRequires:  patch
 BuildRequires:  gnome-settings-daemon
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  pkgconfig(glib-2.0)
+BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  libxml2
 BuildRequires:  python3-dbusmock
@@ -66,7 +67,8 @@ BuildRequires:  xorg-x11-server-Xvfb
 Requires:       accountsservice
 Requires:       colord
 Requires:       desktop-file-utils
-Requires:       gnome-control-center-filesystem
+Requires:       gnome-control-center-filesystem < 51
+Requires:       gnome-control-center-filesystem >= 50~beta
 Requires:       gnome-online-accounts
 Requires:       gnome-settings-daemon
 Requires:       gsettings-desktop-schemas
@@ -121,5 +123,5 @@ accessed with the GNOME panel or the Nautilus file manager.
 %dir /usr/share/regolith-control-center/keybindings
 
 %changelog
-* Sat Dec 05 2026 Joseph Moon <joemoonmeta@meta.com> - 1.50.5-2
+* Sun Dec 06 2026 Joseph Moon <joemoonmeta@meta.com> - 1.50.5-2
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
