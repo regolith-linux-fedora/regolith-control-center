@@ -49,7 +49,9 @@ build: .fedora-patched
 
 .PHONY: check
 check:
-	@echo 'no upstream tests'
+	mkdir -p debian/test-locales
+	localedef -i en_US -f UTF-8 debian/test-locales/en_US.UTF-8
+	LOCPATH=$(CURDIR)/debian/test-locales meson test -C $(BUILDDIR) --print-errorlogs
 
 .PHONY: install-stage
 install-stage:
