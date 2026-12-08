@@ -44,12 +44,14 @@ patch: .fedora-patched
 	touch $@
 
 build: .fedora-patched
-	test -f $(BUILDDIR)/build.ninja || meson setup $(BUILDDIR) --prefix=$(PREFIX) --libdir=$(LIBDIR) --sysconfdir=$(SYSCONFDIR) $(MESON_FLAGS) -Dprivileged_group=wheel -Ddocumentation=false -Dmalcontent=true
+	test -f $(BUILDDIR)/build.ninja || meson setup $(BUILDDIR) --prefix=$(PREFIX) --libdir=$(LIBDIR) --sysconfdir=$(SYSCONFDIR) $(MESON_FLAGS) -Dprivileged_group=wheel -Ddocumentation=false -Dmalcontent=true -Ddistributor_logo=/usr/share/icons/regolith-logo.png -Ddark_mode_distributor_logo=/usr/share/icons/regolith-logo.png
 	meson compile -C $(BUILDDIR)
 
 .PHONY: check
 check:
-	@echo 'no upstream tests'
+	mkdir -p debian/test-locales
+	localedef -i en_US -f UTF-8 debian/test-locales/en_US.UTF-8
+	LOCPATH=$(CURDIR)/debian/test-locales meson test -C $(BUILDDIR) --print-errorlogs
 
 .PHONY: install-stage
 install-stage:
